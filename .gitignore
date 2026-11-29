@@ -6,3 +6,5 @@ __pycache__/
 spark-warehouse/
 metastore_db/
 derby.log
+*:Zone.Identifier
+ProjectPlan_EV_BATTERY.md
