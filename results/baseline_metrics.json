@@ -1,0 +1,119 @@
+{
+  "mean_baseline": {
+    "train_mean_ah": 40.479,
+    "val_metrics": {
+      "rmse": 1.9394,
+      "mae": 1.5309,
+      "r2": -0.0117
+    }
+  },
+  "random_forest": {
+    "params": {
+      "numTrees": 50,
+      "maxDepth": 8
+    },
+    "train_time_s": 10.64,
+    "val_metrics": {
+      "rmse": 1.0784,
+      "mae": 0.7956,
+      "r2": 0.6872
+    }
+  },
+  "gbt": {
+    "params": {
+      "maxIter": 50,
+      "maxDepth": 5,
+      "stepSize": 0.1
+    },
+    "train_time_s": 21.01,
+    "val_metrics": {
+      "rmse": 1.0188,
+      "mae": 0.7472,
+      "r2": 0.7208
+    }
+  },
+  "top_features_rf": [
+    [
+      "mileage",
+      0.7901
+    ],
+    [
+      "temp_max_mean",
+      0.0506
+    ],
+    [
+      "temp_min_mean",
+      0.0467
+    ],
+    [
+      "temp_max_peak",
+      0.0214
+    ],
+    [
+      "volt_avg_delta",
+      0.0132
+    ],
+    [
+      "volt_slope",
+      0.012
+    ],
+    [
+      "soc_delta",
+      0.0092
+    ],
+    [
+      "current_min",
+      0.0085
+    ],
+    [
+      "current_max",
+      0.0072
+    ],
+    [
+      "current_mean",
+      0.007
+    ]
+  ],
+  "top_features_gbt": [
+    [
+      "mileage",
+      0.5333
+    ],
+    [
+      "temp_min_mean",
+      0.0741
+    ],
+    [
+      "volt_avg_delta",
+      0.0689
+    ],
+    [
+      "soc_delta",
+      0.0494
+    ],
+    [
+      "current_min",
+      0.0453
+    ],
+    [
+      "soc_start",
+      0.0438
+    ],
+    [
+      "soc_end",
+      0.0287
+    ],
+    [
+      "current_max",
+      0.0247
+    ],
+    [
+      "volt_spread_mean",
+      0.0221
+    ],
+    [
+      "implied_capacity_ah",
+      0.0175
+    ]
+  ]
+}
