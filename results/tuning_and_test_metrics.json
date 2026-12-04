@@ -1,0 +1,429 @@
+{
+  "val_tuning": {
+    "charging_only": [
+      {
+        "model": "rf",
+        "params": {
+          "numTrees": 50,
+          "maxDepth": 8
+        },
+        "train_time_s": 13.87,
+        "val_metrics": {
+          "rmse": 1.7177,
+          "mae": 1.3747,
+          "r2": 0.2064
+        }
+      },
+      {
+        "model": "gbt",
+        "params": {
+          "maxIter": 50,
+          "maxDepth": 5,
+          "stepSize": 0.1
+        },
+        "train_time_s": 20.77,
+        "val_metrics": {
+          "rmse": 1.6438,
+          "mae": 1.3065,
+          "r2": 0.2732
+        }
+      },
+      {
+        "model": "gbt",
+        "params": {
+          "maxIter": 80,
+          "maxDepth": 6,
+          "stepSize": 0.08
+        },
+        "train_time_s": 36.6,
+        "val_metrics": {
+          "rmse": 1.616,
+          "mae": 1.2732,
+          "r2": 0.2976
+        }
+      }
+    ],
+    "full_features": [
+      {
+        "model": "rf",
+        "params": {
+          "numTrees": 50,
+          "maxDepth": 8
+        },
+        "train_time_s": 8.46,
+        "val_metrics": {
+          "rmse": 1.0784,
+          "mae": 0.7956,
+          "r2": 0.6872
+        }
+      },
+      {
+        "model": "gbt",
+        "params": {
+          "maxIter": 50,
+          "maxDepth": 5,
+          "stepSize": 0.1
+        },
+        "train_time_s": 16.96,
+        "val_metrics": {
+          "rmse": 1.0188,
+          "mae": 0.7472,
+          "r2": 0.7208
+        }
+      },
+      {
+        "model": "gbt",
+        "params": {
+          "maxIter": 80,
+          "maxDepth": 5,
+          "stepSize": 0.08
+        },
+        "train_time_s": 28.2,
+        "val_metrics": {
+          "rmse": 1.0173,
+          "mae": 0.7455,
+          "r2": 0.7217
+        }
+      },
+      {
+        "model": "gbt",
+        "params": {
+          "maxIter": 80,
+          "maxDepth": 6,
+          "stepSize": 0.08
+        },
+        "train_time_s": 35.06,
+        "val_metrics": {
+          "rmse": 1.0296,
+          "mae": 0.7581,
+          "r2": 0.7149
+        }
+      }
+    ]
+  },
+  "test_final": {
+    "mean_baseline": {
+      "rmse": 1.8859,
+      "mae": 1.5349,
+      "r2": -0.0054
+    },
+    "best_charging_only": {
+      "model": "gbt",
+      "params": {
+        "maxIter": 80,
+        "maxDepth": 6,
+        "stepSize": 0.08
+      },
+      "test_metrics": {
+        "rmse": 1.5636,
+        "mae": 1.2599,
+        "r2": 0.3089
+      }
+    },
+    "best_full_features": {
+      "model": "gbt",
+      "params": {
+        "maxIter": 80,
+        "maxDepth": 5,
+        "stepSize": 0.08
+      },
+      "test_metrics": {
+        "rmse": 0.9525,
+        "mae": 0.7227,
+        "r2": 0.7435
+      }
+    }
+  },
+  "charging_only_error_by_regime": [
+    {
+      "cap_regime": "1_degraded (<38 Ah)",
+      "snippets": 6775,
+      "rmse": 2.1855,
+      "mae": 1.9298,
+      "bias": 1.8996
+    },
+    {
+      "cap_regime": "2_normal (38-42 Ah)",
+      "snippets": 39892,
+      "rmse": 1.1553,
+      "mae": 0.9289,
+      "bias": 0.2319
+    },
+    {
+      "cap_regime": "3_high (>42 Ah)",
+      "snippets": 11671,
+      "rmse": 2.2103,
+      "mae": 2.0024,
+      "bias": -1.9858
+    }
+  ],
+  "charging_only_test_vehicles": [
+    {
+      "car": 91,
+      "snippets": 7405,
+      "actual_mean_cap": 42.184,
+      "pred_mean_cap": 40.791,
+      "snippet_rmse": 2.084,
+      "veh_mean_abs_err": 1.393
+    },
+    {
+      "car": 29,
+      "snippets": 3907,
+      "actual_mean_cap": 42.242,
+      "pred_mean_cap": 40.824,
+      "snippet_rmse": 1.803,
+      "veh_mean_abs_err": 1.418
+    },
+    {
+      "car": 49,
+      "snippets": 4508,
+      "actual_mean_cap": 42.709,
+      "pred_mean_cap": 41.212,
+      "snippet_rmse": 1.722,
+      "veh_mean_abs_err": 1.496
+    },
+    {
+      "car": 23,
+      "snippets": 5992,
+      "actual_mean_cap": 38.836,
+      "pred_mean_cap": 39.957,
+      "snippet_rmse": 1.684,
+      "veh_mean_abs_err": 1.121
+    },
+    {
+      "car": 152,
+      "snippets": 5865,
+      "actual_mean_cap": 39.251,
+      "pred_mean_cap": 40.353,
+      "snippet_rmse": 1.625,
+      "veh_mean_abs_err": 1.102
+    },
+    {
+      "car": 139,
+      "snippets": 5205,
+      "actual_mean_cap": 39.391,
+      "pred_mean_cap": 39.818,
+      "snippet_rmse": 1.585,
+      "veh_mean_abs_err": 0.427
+    },
+    {
+      "car": 121,
+      "snippets": 811,
+      "actual_mean_cap": 37.897,
+      "pred_mean_cap": 39.127,
+      "snippet_rmse": 1.514,
+      "veh_mean_abs_err": 1.23
+    },
+    {
+      "car": 24,
+      "snippets": 3129,
+      "actual_mean_cap": 38.888,
+      "pred_mean_cap": 39.934,
+      "snippet_rmse": 1.474,
+      "veh_mean_abs_err": 1.045
+    },
+    {
+      "car": 5,
+      "snippets": 2784,
+      "actual_mean_cap": 39.537,
+      "pred_mean_cap": 39.935,
+      "snippet_rmse": 1.402,
+      "veh_mean_abs_err": 0.397
+    },
+    {
+      "car": 20,
+      "snippets": 1709,
+      "actual_mean_cap": 40.94,
+      "pred_mean_cap": 40.188,
+      "snippet_rmse": 1.333,
+      "veh_mean_abs_err": 0.752
+    },
+    {
+      "car": 175,
+      "snippets": 4817,
+      "actual_mean_cap": 39.581,
+      "pred_mean_cap": 40.179,
+      "snippet_rmse": 1.311,
+      "veh_mean_abs_err": 0.598
+    },
+    {
+      "car": 158,
+      "snippets": 3659,
+      "actual_mean_cap": 40.8,
+      "pred_mean_cap": 40.474,
+      "snippet_rmse": 1.225,
+      "veh_mean_abs_err": 0.327
+    },
+    {
+      "car": 44,
+      "snippets": 1540,
+      "actual_mean_cap": 40.075,
+      "pred_mean_cap": 40.071,
+      "snippet_rmse": 1.123,
+      "veh_mean_abs_err": 0.004
+    },
+    {
+      "car": 53,
+      "snippets": 3641,
+      "actual_mean_cap": 40.107,
+      "pred_mean_cap": 40.159,
+      "snippet_rmse": 1.027,
+      "veh_mean_abs_err": 0.052
+    },
+    {
+      "car": 6,
+      "snippets": 3366,
+      "actual_mean_cap": 40.225,
+      "pred_mean_cap": 40.281,
+      "snippet_rmse": 0.793,
+      "veh_mean_abs_err": 0.056
+    }
+  ],
+  "charging_only_vehicle_level_rmse": 0.9182,
+  "full_features_error_by_regime": [
+    {
+      "cap_regime": "1_degraded (<38 Ah)",
+      "snippets": 6775,
+      "rmse": 1.2969,
+      "mae": 1.0074,
+      "bias": 0.8893
+    },
+    {
+      "cap_regime": "2_normal (38-42 Ah)",
+      "snippets": 39892,
+      "rmse": 0.8329,
+      "mae": 0.6506,
+      "bias": 0.075
+    },
+    {
+      "cap_regime": "3_high (>42 Ah)",
+      "snippets": 11671,
+      "rmse": 1.0899,
+      "mae": 0.8038,
+      "bias": -0.6868
+    }
+  ],
+  "full_features_test_vehicles": [
+    {
+      "car": 29,
+      "snippets": 3907,
+      "actual_mean_cap": 42.242,
+      "pred_mean_cap": 40.557,
+      "snippet_rmse": 1.791,
+      "veh_mean_abs_err": 1.684
+    },
+    {
+      "car": 24,
+      "snippets": 3129,
+      "actual_mean_cap": 38.888,
+      "pred_mean_cap": 40.133,
+      "snippet_rmse": 1.442,
+      "veh_mean_abs_err": 1.244
+    },
+    {
+      "car": 5,
+      "snippets": 2784,
+      "actual_mean_cap": 39.537,
+      "pred_mean_cap": 40.095,
+      "snippet_rmse": 1.196,
+      "veh_mean_abs_err": 0.558
+    },
+    {
+      "car": 152,
+      "snippets": 5865,
+      "actual_mean_cap": 39.251,
+      "pred_mean_cap": 40.17,
+      "snippet_rmse": 1.13,
+      "veh_mean_abs_err": 0.92
+    },
+    {
+      "car": 20,
+      "snippets": 1709,
+      "actual_mean_cap": 40.94,
+      "pred_mean_cap": 40.333,
+      "snippet_rmse": 0.89,
+      "veh_mean_abs_err": 0.606
+    },
+    {
+      "car": 121,
+      "snippets": 811,
+      "actual_mean_cap": 37.897,
+      "pred_mean_cap": 38.241,
+      "snippet_rmse": 0.87,
+      "veh_mean_abs_err": 0.344
+    },
+    {
+      "car": 139,
+      "snippets": 5205,
+      "actual_mean_cap": 39.391,
+      "pred_mean_cap": 39.132,
+      "snippet_rmse": 0.824,
+      "veh_mean_abs_err": 0.259
+    },
+    {
+      "car": 23,
+      "snippets": 5992,
+      "actual_mean_cap": 38.836,
+      "pred_mean_cap": 39.281,
+      "snippet_rmse": 0.808,
+      "veh_mean_abs_err": 0.445
+    },
+    {
+      "car": 158,
+      "snippets": 3659,
+      "actual_mean_cap": 40.8,
+      "pred_mean_cap": 40.274,
+      "snippet_rmse": 0.802,
+      "veh_mean_abs_err": 0.526
+    },
+    {
+      "car": 44,
+      "snippets": 1540,
+      "actual_mean_cap": 40.075,
+      "pred_mean_cap": 40.469,
+      "snippet_rmse": 0.77,
+      "veh_mean_abs_err": 0.394
+    },
+    {
+      "car": 175,
+      "snippets": 4817,
+      "actual_mean_cap": 39.581,
+      "pred_mean_cap": 39.67,
+      "snippet_rmse": 0.749,
+      "veh_mean_abs_err": 0.089
+    },
+    {
+      "car": 6,
+      "snippets": 3366,
+      "actual_mean_cap": 40.225,
+      "pred_mean_cap": 40.16,
+      "snippet_rmse": 0.661,
+      "veh_mean_abs_err": 0.064
+    },
+    {
+      "car": 53,
+      "snippets": 3641,
+      "actual_mean_cap": 40.107,
+      "pred_mean_cap": 40.241,
+      "snippet_rmse": 0.649,
+      "veh_mean_abs_err": 0.134
+    },
+    {
+      "car": 91,
+      "snippets": 7405,
+      "actual_mean_cap": 42.184,
+      "pred_mean_cap": 41.756,
+      "snippet_rmse": 0.635,
+      "veh_mean_abs_err": 0.428
+    },
+    {
+      "car": 49,
+      "snippets": 4508,
+      "actual_mean_cap": 42.709,
+      "pred_mean_cap": 42.702,
+      "snippet_rmse": 0.48,
+      "veh_mean_abs_err": 0.007
+    }
+  ],
+  "full_features_vehicle_level_rmse": 0.6803
+}

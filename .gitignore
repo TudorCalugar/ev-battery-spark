@@ -8,3 +8,5 @@ metastore_db/
 derby.log
 *:Zone.Identifier
 ProjectPlan_EV_BATTERY.md
+results/best_charging_only_model/
+results/best_full_gbt_model/
