@@ -8,6 +8,8 @@ from pyspark.ml.regression import GBTRegressor
 from pyspark.ml.evaluation import RegressionEvaluator
 
 
+NOMINAL_CAPACITY_AH = 43.0
+
 CHARGING_FEATURES = [
     "volt_avg_mean", "volt_avg_min", "volt_avg_max", "volt_avg_delta",
     "current_mean", "current_min", "current_max", "current_delta",
@@ -136,22 +138,32 @@ def main():
             preds.groupBy("car")
             .agg(
                 F.count("*").alias("charging_sessions"),
-                F.round(F.mean("capacity"), 2).alias("actual_capacity_ah"),
-                F.round(F.mean("prediction"), 2).alias("estimated_capacity_ah"),
-                F.round(F.abs(F.mean("prediction") - F.mean("capacity")), 2).alias("abs_error_ah"),
+                F.round(F.mean("capacity"), 2).alias("actual_ah"),
+                F.round(F.mean("prediction"), 2).alias("estimated_ah"),
             )
+            .withColumn("actual_soh_pct", F.round((F.col("actual_ah") / F.lit(NOMINAL_CAPACITY_AH)) * 100.0, 1))
+            .withColumn("estimated_soh_pct", F.round((F.col("estimated_ah") / F.lit(NOMINAL_CAPACITY_AH)) * 100.0, 1))
+            .withColumn("error_pct", F.round(F.abs(F.col("estimated_soh_pct") - F.col("actual_soh_pct")), 1))
             .withColumn(
-                "health_status",
-                F.when(F.col("estimated_capacity_ah") < 38.5, "DEGRADED_ALERT")
-                 .when(F.col("estimated_capacity_ah") < 40.5, "MODERATE_WEAR")
-                 .otherwise("HEALTHY")
+                "state_of_health",
+                F.when(
+                    F.col("estimated_soh_pct") >= 94.0,
+                    F.concat(F.col("estimated_soh_pct"), F.lit("% - Excelenta (Ca noua)"))
+                ).when(
+                    F.col("estimated_soh_pct") >= 91.5,
+                    F.concat(F.col("estimated_soh_pct"), F.lit("% - Buna (Uzura normala)"))
+                ).otherwise(
+                    F.concat(F.col("estimated_soh_pct"), F.lit("% - Atentie (Baterie uzata)"))
+                )
             )
-            .orderBy("estimated_capacity_ah")
+            .orderBy("estimated_soh_pct")
         )
 
         fleet_summary.coalesce(1).write.mode("overwrite").option("header", True).csv(args.output_path)
-        print(f"[SCORE COMPLETE] Snippet RMSE={snippet_rmse:.4f} A*h | Output={args.output_path} | Time={time.time()-t0:.2f}s")
-        fleet_summary.show(15, truncate=False)
+        print(f"\n[RAPORT SANATATE BATERII FLOTA] (Capacitate nominala noua: {NOMINAL_CAPACITY_AH} Ah | Timp: {time.time()-t0:.2f}s)")
+        fleet_summary.select(
+            "car", "charging_sessions", "actual_soh_pct", "estimated_soh_pct", "error_pct", "state_of_health"
+        ).show(15, truncate=False)
 
     spark.stop()
 
