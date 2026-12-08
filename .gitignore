@@ -10,3 +10,5 @@ derby.log
 ProjectPlan_EV_BATTERY.md
 results/best_charging_only_model/
 results/best_full_gbt_model/
+data/live_test_inbox/
+data/live_test_ckpt/
